@@ -1,0 +1,133 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "UniSender public API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "chatbot.attachment",
+      "description": "Methods for managing ChatMaps"
+    }
+  ],
+  "paths": {
+    "/chat-bot/attachment": {
+      "post": {
+        "tags": [
+          "chatbot.attachment"
+        ],
+        "summary": "Add attachment to chatbot",
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "name": "file",
+            "in": "formData",
+            "description": "File for upload",
+            "required": true,
+            "type": "file"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "example": "https://example.jpg"
+                    },
+                    "type": {
+                      "description": "MIME type of file",
+                      "type": "string",
+                      "example": "image/jpeg"
+                    },
+                    "width": {
+                      "type": "number",
+                      "example": 1920
+                    },
+                    "height": {
+                      "type": "number",
+                      "example": 1080
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/attachment/{url}": {
+      "delete": {
+        "tags": [
+          "chatbot.attachment"
+        ],
+        "summary": "Delete attachment by url",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "string",
+            "in": "path",
+            "name": "url",
+            "required": true,
+            "description": "url"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {}
+}

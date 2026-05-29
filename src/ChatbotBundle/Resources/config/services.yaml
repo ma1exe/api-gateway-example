@@ -1,0 +1,17 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  # Controllers
+  ChatbotBundle\Controller\:
+    resource: '../../Controller/*'
+    tags: [ 'controller.service_arguments' ]
+
+  # Data providers
+  ChatbotBundle\Infrastructure\DataProvider\:
+    resource: '../../Infrastructure/DataProvider'
+
+  ChatbotBundle\Service\ChatBotAttachmentProviderInterface:
+    alias: ChatbotBundle\Infrastructure\DataProvider\ChatBotAttachmentProvider

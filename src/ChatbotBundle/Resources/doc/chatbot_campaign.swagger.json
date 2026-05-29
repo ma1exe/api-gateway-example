@@ -1,0 +1,503 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "UniSender public API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "chatbot.campaign",
+      "description": "Methods for managing ChatBots"
+    }
+  ],
+  "paths": {
+    "/chat-bot/campaign": {
+      "get": {
+        "tags": [
+          "chatbot.campaign"
+        ],
+        "summary": "Return ChatBot Campaigns list",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "searchValue",
+            "required": false,
+            "description": "Field for search (campaign name)"
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "limit",
+            "description": "Limit"
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "offset",
+            "description": "Offset"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderBy",
+            "description": "Field for ordering"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderType",
+            "description": "Ascending or descending order",
+            "enum": ["ASC", "DESC"]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/ChatBotCampaignBase1dsadsa"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "chatbot.campaign"
+        ],
+        "summary": "Create ChatBot Campaign and return created entity identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "$ref": "#/definitions/ChatBotCampaignPayload"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/campaign/{id}": {
+      "get": {
+        "tags": [
+          "chatbot.campaign"
+        ],
+        "summary": "Return Campaign data by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ChatBot identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "$ref": "#/definitions/ChatBotCampaignExtended"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "chatbot.campaign"
+        ],
+        "summary": "Update ChatBot Campaign by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "$ref": "#/definitions/ChatBotCampaignPayload"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "chatbot.campaign"
+        ],
+        "summary": "Delete ChatBot Campaign by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ChatBot Campaign identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/campaign/{id}/message": {
+      "get": {
+        "tags": [
+          "chatbot.campaign"
+        ],
+        "summary": "Return ChatBot Campaign message list",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "Campaign identifier"
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "limit",
+            "description": "Limit"
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "offset",
+            "description": "Offset"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer",
+                      "example": 1,
+                      "description": "Total messages count"
+                    },
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 1,
+                            "description": "Message ID"
+                          },
+                          "telegramUserId": {
+                            "type": "integer",
+                            "example": 10,
+                            "description": "Telegram user ID"
+                          },
+                          "telegramUsername": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "unisender",
+                            "description": "Telegram username"
+                          },
+                          "chatBotId": {
+                            "type": "integer",
+                            "example": 226,
+                            "description": "ID of the chat bot to which the message refers"
+                          },
+                          "status": {
+                            "type": "string",
+                            "example": "error",
+                            "description": "Message status"
+                          },
+                          "error": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "example": "The campaign was stopped in the process of being sent",
+                            "description": "Error text"
+                          },
+                          "updatedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date",
+                            "example": "2023-07-07T12:01:02+00:00",
+                            "description": "Updated at date and time"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/campaign/activate": {
+      "post": {
+        "tags": [
+          "chatbot.campaign"
+        ],
+        "summary": "Activate ChatBot Campaign by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "campaignId": {
+                  "type": "integer",
+                  "example": 1
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/campaign/stop": {
+      "post": {
+        "tags": [
+          "chatbot.campaign"
+        ],
+        "summary": "Stop ChatBot Campaign by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "campaignId": {
+                  "type": "integer",
+                  "example": 1
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {}
+}

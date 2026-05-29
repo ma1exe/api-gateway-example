@@ -1,0 +1,178 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "UniSender public API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "chatbot.statistics",
+      "description": "Methods for load ChatBots statistics"
+    }
+  ],
+  "paths": {
+    "/chat-bot/{chatBotId}/statistics/{chatMapId}/general": {
+      "get": {
+        "tags": [
+          "chatbot.statistics"
+        ],
+        "summary": "Return ChatBot data by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatMapId",
+            "required": true,
+            "description": "ChatMap identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": ["integer", "null"],
+                      "example": 99,
+                      "description": "Can be the null, it means the result is undefined yet"
+                    },
+                    "inProgress": {
+                      "type": ["integer", "null"],
+                      "example": 15,
+                      "description": "Can be the null, it means the result is undefined yet"
+                    },
+                    "interrupted": {
+                      "type": ["integer", "null"],
+                      "example": 8,
+                      "description": "Can be the null, it means the result is undefined yet"
+                    },
+                    "finished": {
+                      "type": ["integer", "null"],
+                      "example": 76,
+                      "description": "Can be the null, it means the result is undefined yet"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/{chatBotId}/statistics/{chatMapId}/detailed": {
+      "get": {
+        "tags": [
+          "chatbot.statistics"
+        ],
+        "summary": "Return ChatBot data by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatMapId",
+            "required": true,
+            "description": "ChatMap identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "1Lj3hCybQt7Xe6-XebBeI"
+                          },
+                          "statistics": {
+                            "type": "object",
+                            "properties": {},
+                            "description": "A representation of an element statistic. Note for all types of elements different object."
+                          }
+                        }
+                      },
+                      "example": [
+                        {"id":"start_1Lj3hCybQt7Xe6-XebBeI","statistics":{"total":10,"errors":null}},
+                        {"id":"message_4oenmEpQIfiZFTe8ronDl","statistics":{"sent":10,"delivered":7,"errors":3,"read":null}},
+                        {"id":"delay_4oenmEpQIfiZFTe8ronDl","statistics":{"sent":10,"delivered":7,"errors":3}},
+                        {"id":"menu_9YHfLraCzQLwq4gaS_wnW","statistics":{"sent":7,"delivered":5,"errors":null,"read":null,"clicked":null,"buttons":[
+                          {"id":"bt1_86vR4fJ0D_bmbWDwa1cC2","statistics":{"clicked":1,"errors":null}},
+                          {"id":"btn2_selected.VGDpdvppa83R18NlnNzWy","statistics":{"clicked":null,"errors":null}},
+                          {"id":"btn3_selected.Mgo8smdPtBA5REqu4dw53","statistics":{"clicked":3,"errors":null}}
+                        ]}},
+                        {"id":"input_QrRy6AAEfhp6Ij4foSoC7","statistics":{"sent":2,"delivered":2,"errors":null,"read":null}}]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    }
+  }
+}

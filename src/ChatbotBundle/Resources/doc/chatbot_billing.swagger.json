@@ -1,0 +1,129 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "UniSender public API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "chatbot.billing",
+      "description": "Methods for managing billing"
+    }
+  ],
+  "paths": {
+    "/chat-bot/user-billing-state": {
+      "get": {
+        "tags": [
+          "chatbot.billing"
+        ],
+        "summary": "Return user's state data by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "blocked"
+                    },
+                    "reasonForBlocking": {
+                      "type": ["string", "null"],
+                      "example": "tariff_is_not_supported"
+                    },
+                    "isActiveTrialPeriod": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "trialPeriodEndedAt": {
+                      "type": ["string", "null"],
+                      "format": "date",
+                      "example": "2023-02-01T14:01:53+00:00"
+                    },
+                    "trialDaysAvailableForActivation": {
+                      "type": "integer",
+                      "example": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/start-trial-period": {
+      "post": {
+        "tags": [
+          "chatbot.billing"
+        ],
+        "summary": "Return user's state data by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {}
+}

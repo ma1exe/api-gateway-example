@@ -1,0 +1,210 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "UniSender public API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "chatbot.template",
+      "description": "Methods for managing ChatBot's templates"
+    }
+  ],
+  "paths": {
+    "/chat-bot/sys-template": {
+      "get": {
+        "tags": [
+          "chatbot.template"
+        ],
+        "summary": "Return ChatBot's templates list",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "name",
+            "description": "Name"
+          },
+          {
+            "type": "array",
+            "name": "locales[]",
+            "in": "query",
+            "required": false,
+            "collectionFormat": "multi",
+            "items": {
+              "type": "string",
+              "enum": ["ua", "ru", "en", "pt", "es"]
+            },
+            "description": "Locales list"
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "limit",
+            "description": "Limit"
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "offset",
+            "description": "Offset"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderBy",
+            "description": "Field for ordering"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderType",
+            "description": "Ascending or descending order",
+            "enum": ["ASC", "DESC"]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "chatMapId": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Template name"
+                          },
+                          "description": {
+                            "type": ["string", "null"],
+                            "example": "Template description"
+                          },
+                          "imgUrl": {
+                            "type": ["string", "null"],
+                            "example": "https://www.unisender.com/wp-content/themes/UniSender/templates/build/img/build-base.svg"
+                          },
+                          "locale": {
+                            "type": "string",
+                            "example": "ua"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/sys-template/{id}": {
+      "get": {
+        "tags": [
+          "chatbot.template"
+        ],
+        "summary": "Return ChatBot's template",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ChatBot identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "chatMapId": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Template name"
+                    },
+                    "description": {
+                      "type": ["string", "null"],
+                      "example": "Template description"
+                    },
+                    "imgUrl": {
+                      "type": ["string", "null"],
+                      "example": "https://www.unisender.com/wp-content/themes/UniSender/templates/build/img/build-base.svg"
+                    },
+                    "locale": {
+                      "type": "string",
+                      "example": "ua"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {}
+}

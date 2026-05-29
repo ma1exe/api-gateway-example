@@ -1,0 +1,248 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "UniSender public API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "chatbot.telegram_chat",
+      "description": "Methods for manage Telegram Chats"
+    }
+  ],
+  "paths": {
+    "/chat-bot/{chatBotId}/telegram-chat": {
+      "get": {
+        "tags": [
+          "chatbot.telegram_chat"
+        ],
+        "summary": "Return Telegram Chat List",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "required": false,
+            "collectionFormat": "multi",
+            "type": "array",
+            "in": "query",
+            "name": "statusMember[]",
+            "description": "Status chatBot in chat",
+            "enum": [
+              "administrator",
+              "member",
+              "restricted",
+              "creator",
+              "left",
+              "kicked"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "937090fd-8fdf-469e-b85d-172ffee74a84"
+                          },
+                          "chat_id" : {
+                            "type" : "integer",
+                            "example": "-7899999"
+                          },
+                          "title": {
+                            "type": "string",
+                            "example": "Chat Name"
+                          },
+                          "status_member": {
+                            "type": "string",
+                            "example": "member"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/{chatBotId}/telegram-chat/{chatId}": {
+      "get": {
+        "tags": [
+          "chatbot.telegram_chat"
+        ],
+        "summary": "Return Telegram Chat",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatId",
+            "description": "telegram chat id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "26505ead-dc66-4468-886f-b87cf7f384f4"
+                    },
+                    "chat_id" : {
+                      "type" : "integer",
+                      "example": "-7899999"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Chat Name"
+                    },
+                    "status_member": {
+                      "type": "string",
+                      "example": "member"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/telegram-chat/{id}": {
+      "get": {
+        "tags": [
+          "chatbot.telegram_chat"
+        ],
+        "summary": "Return Telegram Chat",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "string",
+            "in": "path",
+            "name": "id",
+            "description": "uuid",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "26505ead-dc66-4468-886f-b87cf7f384f4"
+                    },
+                    "chat_id" : {
+                      "type" : "integer",
+                      "example": "-7899999"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Chat Name"
+                    },
+                    "status_member": {
+                      "type": "string",
+                      "example": "member"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

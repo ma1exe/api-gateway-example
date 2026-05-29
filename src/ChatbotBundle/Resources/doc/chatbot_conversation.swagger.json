@@ -1,0 +1,614 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "UniSender public API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "chatbot.conversation",
+      "description": "Methods for managing ChatBots"
+    }
+  ],
+  "paths": {
+    "/chat-bot/conversation": {
+      "get": {
+        "tags": [
+          "chatbot.conversation"
+        ],
+        "summary": "Return ChatBot Conversations list",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "searchValue",
+            "required": false,
+            "description": "Field for search (conversation name). Example: searchValue=Johan Bi"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "statuses",
+            "description": "Status list. Valid value: [read, unread, mark_unread]. Example: status=unread,mark_unread"
+          },
+          {
+            "type": "boolean",
+            "in": "query",
+            "name": "isBookmark",
+            "description": "Field for search by bookmark status. Valid value: [0, 1]. Example: isBookmark=0"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "dateFrom",
+            "description": "Field for search by createAt from. Example: dateFrom=2022-04-11 12:00:00"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "dateTo",
+            "description": "Field for search by createAt to. Example: dateTo=2022-04-11 12:00:00"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "tagIds",
+            "description": "Tag ids list. Example: tagIds=1842,1843,1844"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "chatBotIds",
+            "description": "Chatbot ids list. Example: tagIds=99,100,101"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "cursor",
+            "description": "Cursor. Example: cursor=2022-02-01T14:01:53"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "direction",
+            "description": "Cursor direction. Example: direction=next",
+            "enum": ["prev", "next"]
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "limit",
+            "description": "Limit"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderBy",
+            "description": "Field for ordering",
+            "enum": ["updatedAt", "createdAt"]
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderType",
+            "description": "Ascending or descending order",
+            "enum": ["asc", "desc", "ASC", "DESC"]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "chatBotId": {
+                            "type": "integer",
+                            "example": 2
+                          },
+                          "contactId": {
+                            "type": "integer",
+                            "example": 3
+                          },
+                          "isBookmark": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Giovanni Rotondo"
+                          },
+                          "lastMessage": {
+                            "type": "string",
+                            "example": "Hi! Thanks for something..."
+                          },
+                          "status": {
+                            "type": "string",
+                            "example": "mark_unread"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2022-02-01T14:01:53+00:00"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2022-02-01T14:01:53+00:00"
+                          }
+                        }
+                      }
+                    },
+                    "prevCursor": {
+                      "type": "string",
+                      "example": "2022-02-01T14:01:53+00:00"
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "2022-02-01T14:01:53+00:00"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/conversation/{conversationId}": {
+      "post": {
+        "tags": [
+          "chatbot.conversation"
+        ],
+        "summary": "Update Conversation",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "conversationId",
+            "required": true,
+            "description": "Conversation identifier"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "isBookmark": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "status": {
+                  "type": "string",
+                  "example": "mark_unread"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/conversation/{conversationId}/message": {
+      "get": {
+        "tags": [
+          "chatbot.conversation"
+        ],
+        "summary": "Return ChatBot Conversation messages list",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "conversationId",
+            "required": true,
+            "description": "Conversation identifier"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "cursor",
+            "description": "Cursor. Example: cursor=2022-02-01T14:01:53"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "direction",
+            "description": "Cursor direction. Example: direction=next",
+            "enum": ["prev", "next"]
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "limit",
+            "description": "Limit"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderBy",
+            "description": "Field for ordering",
+            "enum": ["createdAt"]
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderType",
+            "description": "Ascending or descending order",
+            "enum": ["asc", "desc", "ASC", "DESC"]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "text": {
+                            "type": "string",
+                            "example": "Text..."
+                          },
+                          "attachments": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "example": "https://google.com"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "example": "jpg"
+                                },
+                                "width": {
+                                  "type": "number",
+                                  "example": 1920
+                                },
+                                "height": {
+                                  "type": "number",
+                                  "example": 1080
+                                }
+                              }
+                            }
+                          },
+                          "isFromOperator": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "isDelivered": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "errorMessage": {
+                            "type": "string",
+                            "example": ""
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2022-02-01T14:01:53+00:00"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2022-02-01T14:01:53+00:00"
+                          }
+                        }
+                      }
+                    },
+                    "prevCursor": {
+                      "type": "string",
+                      "example": "2022-02-01T14:01:53+00:00"
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "example": "2022-02-01T14:01:53+00:00"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "chatbot.conversation"
+        ],
+        "summary": "Send message and return new id, status delivery and errorMessage",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "conversationId",
+            "required": true,
+            "description": "Conversation identifier"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "example": "Text message..."
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "example": "https://google.com"
+                      },
+                      "type": {
+                        "type": "string",
+                        "example": "jpg"
+                      },
+                      "width": {
+                        "type": "number",
+                        "example": 1920
+                      },
+                      "height": {
+                        "type": "number",
+                        "example": 1080
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 3
+                    },
+                    "isDelivered": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "errorMessage": {
+                      "type": "string",
+                      "example": "Something went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/conversation/message/{messageId}/resend": {
+      "post": {
+        "tags": [
+          "chatbot.conversation"
+        ],
+        "summary": "Resend message and return new id, status delivery and errorMessage",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "messageId",
+            "required": true,
+            "description": "Conversation message identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 3
+                    },
+                    "isDelivered": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "errorMessage": {
+                      "type": "string",
+                      "example": ""
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/conversation/message/{messageId}": {
+      "delete": {
+        "tags": [
+          "chatbot.conversation"
+        ],
+        "summary": "Delete conversation message",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "messageId",
+            "required": true,
+            "description": "Conversation message identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {}
+}

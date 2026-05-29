@@ -1,0 +1,630 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "UniSender public API",
+    "version": "1.0.0"
+  },
+  "definitions": {
+    "ChatBotBase": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "example": 1
+        },
+        "name": {
+          "type": "string",
+          "example": "Bot name"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Bot description"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "on_hold",
+            "stopped",
+            "not_configured",
+            "invalid_configuration"
+          ],
+          "example": "active"
+        },
+        "botLink": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "https://t.me/username"
+        },
+        "channelType": {
+          "type": "string",
+          "example": "telegram"
+        },
+        "token": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "123456789:ABCD-EFG1234ghIkl-zyx57W2v1u123ew11"
+        },
+        "enabled": {
+          "type": "boolean",
+          "example": true
+        }
+      }
+    },
+    "ChatBotWithStatistics": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ChatBotBase"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "chatMapId": {
+              "type": "integer",
+              "example": 1
+            },
+            "chatMaps": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/ChatMap"
+                }
+              ]
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date",
+              "example": "2021-02-01T14:01:53+00:00"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date",
+              "example": "2021-02-01T14:01:53+00:00"
+            },
+            "statistics": {
+              "type": "object",
+              "properties": {
+                "contacts": {
+                  "type": "object",
+                  "properties": {
+                    "updatedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date",
+                      "example": "2021-02-01T14:01:53+00:00"
+                    },
+                    "total": {
+                      "type": "integer",
+                      "example": 1501
+                    },
+                    "totalMonthly": {
+                      "type": "integer",
+                      "example": 254
+                    }
+                  }
+                },
+                "conversations": {
+                  "type": "integer",
+                  "example": 20
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ChatMap": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "example": 1
+        },
+        "name": {
+          "type": "string",
+          "example": "ChatMap name"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive",
+            "deactivated"
+          ],
+          "example": "active"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "ChatMap description"
+        },
+        "bot": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ChatBotBase"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "chatMaps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "active",
+                          "inactive",
+                          "deactivated"
+                        ],
+                        "example": "active"
+                      },
+                      "triggers": {
+                        "$ref": "#/definitions/ChatMapTriggers"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "data": {
+          "$ref": "#/definitions/ChatMapData"
+        },
+        "draft": {
+          "$ref": "#/definitions/ChatMapDraft"
+        },
+        "triggers": {
+          "$ref": "#/definitions/ChatMapTriggers"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date",
+          "example": "2021-02-01T14:01:53+00:00"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date",
+          "example": "2021-02-01T14:01:53+00:00"
+        }
+      }
+    },
+    "ChatMapPayload": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "ChatMap name"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "ChatMap description"
+        },
+        "data": {
+          "$ref": "#/definitions/ChatMapData"
+        },
+        "draft": {
+          "$ref": "#/definitions/ChatMapDraft"
+        },
+        "triggers": {
+          "$ref": "#/definitions/ChatMapTriggers"
+        }
+      }
+    },
+    "ChatMapData": {
+      "type": "object",
+      "properties": {
+        "blocks": {
+          "type": "array",
+          "example": [
+            {
+              "id": "-TMAOzhxHK4oY818zajgB",
+              "data": {
+                "triggers": [
+                  {
+                    "data": [],
+                    "type": "start",
+                    "status": "active"
+                  },
+                  {
+                    "data": {
+                      "link": ""
+                    },
+                    "type": "deeplink",
+                    "status": "inactive"
+                  },
+                  {
+                    "data": {
+                      "keyWords": []
+                    },
+                    "type": "key_word",
+                    "status": "inactive"
+                  }
+                ]
+              },
+              "type": "start"
+            },
+            {
+              "id": "gnLy3KtZrzDcrf06K_2FD",
+              "data": {
+                "text": "<p>This is menu</p>",
+                "buttons": [
+                  {
+                    "id": "4YlSkCfyIpLDJ1bdhUDlV",
+                    "text": "Big full width button"
+                  },
+                  {
+                    "id": "Dq-ZNOBbELGtvyiUBa0dn",
+                    "text": "20% width button"
+                  },
+                  {
+                    "id": "1Lj3hCybQt7Xe6-XebBeI",
+                    "text": "20% width button"
+                  },
+                  {
+                    "id": "4oenmEpQIfiZFTe8ronDl",
+                    "text": "20% width button"
+                  },
+                  {
+                    "id": "9YHfLraCzQLwq4gaS_wnW",
+                    "text": "20% width button"
+                  },
+                  {
+                    "id": "o7BmpOip8iAcOpZ6h9Otw",
+                    "text": "20% width button"
+                  }
+                ],
+                "attachments": [],
+                "isWebPagePreviewEnabled": true
+              },
+              "type": "menu"
+            },
+            {
+              "id": "muLyLAUDI8mGJPckIwvi8",
+              "data": {
+                "text": "Message text",
+                "attachments": [],
+                "isWebPagePreviewEnabled": true,
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "media",
+                    "document",
+                    "voice",
+                    "videoNote"
+                  ]
+                }
+              },
+              "type": "message"
+            }
+          ]
+        },
+        "placements": {
+          "type": "array",
+          "example": []
+        },
+        "connections": {
+          "type": "array",
+          "example": []
+        }
+      }
+    },
+    "ChatMapTriggers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "inactive"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "start",
+              "deeplink",
+              "key_word"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "keyWords": {
+                "type": "array",
+                "example": []
+              },
+              "link": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ChatMapDraft": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/ChatMapData"
+        },
+        "triggers": {
+          "$ref": "#/definitions/ChatMapTriggers"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date",
+          "example": "2021-02-01T14:01:53+00:00"
+        }
+      }
+    },
+    "ChatBotCampaignBase": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "example": 1
+        },
+        "name": {
+          "type": "string",
+          "example": "Campaign name"
+        },
+        "numTotal": {
+          "type": "integer",
+          "example": 3000
+        },
+        "numSent": {
+          "type": "integer",
+          "example": 3000
+        },
+        "numDelivered": {
+          "type": "integer",
+          "example": 2900
+        },
+        "numOpened": {
+          "type": "integer",
+          "example": 1000
+        },
+        "numClicked": {
+          "type": "integer",
+          "example": 100
+        },
+        "numUniqueContacts": {
+          "type": "integer",
+          "example": 10
+        },
+        "status": {
+          "type": "string",
+          "example": "completed"
+        },
+        "chatBots": {
+          "type": "array",
+          "example": [226, 227]
+        },
+        "errorMessage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": null
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date",
+          "example": "2022-02-01T14:01:53+00:00"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date",
+          "example": "2022-02-01T14:01:53+00:00"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date",
+          "example": "2022-02-01T14:01:53+00:00"
+        }
+      }
+    },
+    "ChatBotCampaignExtended": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ChatBotCampaignBase"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "messages": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/ChatBotCampaignDataMessage"
+                }
+              ]
+            },
+            "segment": {
+              "$ref": "#/definitions/ChatBotCampaignDataSegment"
+            }
+          }
+        }
+      ]
+    },
+    "ChatBotCampaignPayload": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Campaign name"
+        },
+        "messages": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ChatBotCampaignDataMessage"
+            }
+          ]
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date",
+          "example": "2022-04-01T14:01:53+00:00"
+        },
+        "chatBotIds": {
+          "type": "array",
+          "example": [226]
+        },
+        "segment": {
+          "$ref": "#/definitions/ChatBotCampaignDataSegment"
+        }
+      }
+    },
+    "ChatBotCampaignDataMessage": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "example": "Hi"
+        },
+        "buttons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "example": "link 1"
+              },
+              "url": {
+                "type": "string",
+                "example": "https://google.com"
+              }
+            }
+          }
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "media",
+            "document",
+            "voice",
+            "video_note"
+          ],
+          "example": "media"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "example": "https://google.com"
+              },
+              "type": {
+                "type": "string",
+                "example": "jpg"
+              },
+              "width": {
+                "type": "number",
+                "example": 1920
+              },
+              "height": {
+                "type": "number",
+                "example": 1080
+              }
+            }
+          }
+        }
+      }
+    },
+    "ChatBotCampaignDataSegment": {
+      "type": "object",
+      "properties": {
+        "subscribedAtFrom": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "example": null
+        },
+        "subscribedAtTo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "example": "2022-02-01T14:01:53+00:00"
+        },
+        "lastActivityFrom": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "example": "2022-02-01T14:01:53+00:00"
+        },
+        "lastActivityTo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "example": "2022-02-01T14:01:53+00:00"
+        },
+        "hasPhone": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "example": null
+        },
+        "predicate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "some"
+        },
+        "tag": {
+          "type": "object",
+          "properties": {
+            "tagIds": {
+              "type": "array",
+              "example": [1000]
+            },
+            "tagPredicate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "example": "some"
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {}
+}

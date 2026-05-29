@@ -1,0 +1,616 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "UniSender public API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "chatbot",
+      "description": "Methods for managing ChatBots"
+    }
+  ],
+  "paths": {
+    "/chat-bot": {
+      "get": {
+        "tags": [
+          "chatbot"
+        ],
+        "summary": "Return ChatBots list",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "limit",
+            "description": "Limit"
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "offset",
+            "description": "Offset"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderBy",
+            "description": "Field for ordering"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderType",
+            "description": "Ascending or descending order",
+            "enum": ["ASC", "DESC"]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/ChatBotWithStatistics"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "chatbot"
+        ],
+        "summary": "Create ChatBot and return created entity identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "ChatBot name"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "example": "ChatBot description"
+                },
+                "channelType": {
+                  "type": "string",
+                  "example": "telegram"
+                },
+                "token": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "example": "123456789:ABCD-EFG1234ghIkl-zyx57W2v1u123ew11"
+                },
+                "chatMapId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "example": 1
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "$ref": "#/definitions/ChatBotWithStatistics"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/{id}": {
+      "get": {
+        "tags": [
+          "chatbot"
+        ],
+        "summary": "Return ChatBot data by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ChatBot identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "$ref": "#/definitions/ChatBotWithStatistics"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "chatbot"
+        ],
+        "summary": "Update ChatBot by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "ChatBot name"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "example": "ChatBot description"
+                },
+                "channelType": {
+                  "type": "string",
+                  "example": "telegram"
+                },
+                "token": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "example": "123456789:ABCD-EFG1234ghIkl-zyx57W2v1u123ew11"
+                },
+                "chatMapId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "example": 1
+                },
+                "subscribeToWebhook":  {
+                  "type" : "boolean",
+                  "example": false,
+                  "description": "whether to install webhook on save"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "$ref": "#/definitions/ChatBotWithStatistics"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "chatbot"
+        ],
+        "summary": "Patch ChatBot",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "ChatBot name"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "example": "ChatBot description"
+                },
+                "channelType": {
+                  "type": "string",
+                  "example": "telegram"
+                },
+                "token": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "example": "123456789:ABCD-EFG1234ghIkl-zyx57W2v1u123ew11"
+                },
+                "chatMapId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "example": 1
+                },
+                "subscribeToWebhook":  {
+                  "type" : "boolean",
+                  "example": false,
+                  "description": "whether to install webhook on save"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "$ref": "#/definitions/ChatBotWithStatistics"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "chatbot"
+        ],
+        "summary": "Delete ChatBot by identifier",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ChatBot identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/definition/deploy": {
+      "post": {
+        "tags": [
+          "chatbot"
+        ],
+        "summary": "Deploy ChatBot definition into bpmn",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "chatBotId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "example": 1
+                },
+                "chatMapId": {
+                  "type": "integer",
+                  "example": 1
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "$ref": "#/definitions/ChatMap"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/definition/stop": {
+      "post": {
+        "tags": [
+          "chatbot"
+        ],
+        "summary": "Stop ChatBot definition",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "chatBotId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "example": 1
+                },
+                "chatMapId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "example": 1
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "$ref": "#/definitions/ChatMap"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/definition/resume": {
+      "post": {
+        "tags": [
+          "chatbot"
+        ],
+        "summary": "Stop ChatBot definition",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "chatBotId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "example": 1
+                },
+                "chatMapId": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "example": 1
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "$ref": "#/definitions/ChatMap"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          }
+        }
+      }
+    }
+  }
+}

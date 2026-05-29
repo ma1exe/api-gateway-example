@@ -1,0 +1,569 @@
+chat_bot_list:
+  path: /chat-bot
+  methods: [GET]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatBot.getList'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_create:
+  path: /chat-bot
+  methods: [POST]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatBot.create'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_get:
+  path: /chat-bot/{id}
+  methods: [GET]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatBot.getById'
+
+chat_bot_update:
+  path: /chat-bot/{id}
+  methods: [PUT]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatBot.update'
+
+chat_bot_update_patch:
+  path: /chat-bot/{id}
+  methods: [PATCH]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatBot.update'
+      preload: 'chatBot.getById'
+
+chat_bot_delete:
+  path: /chat-bot/{id}
+  methods: [DELETE]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatBot.delete'
+
+chat_bot_definition_deploy:
+  path: /chat-bot/definition/deploy
+  methods: [POST]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'botDefinition.deploy'
+
+chat_bot_definition_stop:
+  path: /chat-bot/definition/stop
+  methods: [POST]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'botDefinition.stop'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_definition_resume:
+  path: /chat-bot/definition/resume
+  methods: [POST]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'botDefinition.deploy'
+
+chat_map_list:
+  path: /chat-map
+  methods: [GET]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatMap.getList'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_map_create:
+  path: /chat-map
+  methods: [POST]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatMap.create'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_map_get:
+  path: /chat-map/{id}
+  methods: [GET]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatMap.getById'
+
+chat_map_update:
+  path: /chat-map/{id}
+  methods: [PUT]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatMap.update'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_map_update_patch:
+  path: /chat-map/{id}
+  methods: [PATCH]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatMap.update'
+      preload: 'chatMap.getById'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_map_delete:
+  path: /chat-map/{id}
+  methods: [DELETE]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatMap.delete'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_template_list:
+  path: /chat-bot/sys-template
+  methods: [GET]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'template.getList'
+
+chat_bot_template:
+  path: /chat-bot/sys-template/{id}
+  methods: [GET]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'template.getById'
+
+chat_bot_statistics_general:
+  path: /chat-bot/{chatBotId}/statistics/{chatMapId}/general
+  methods: [GET]
+  requirements:
+    chatBotId: \d+
+    chatMapId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'statistics.botChatMapGeneral'
+
+chat_bot_statistics_detailed:
+  path: /chat-bot/{chatBotId}/statistics/{chatMapId}/detailed
+  methods: [GET]
+  requirements:
+    chatBotId: \d+
+    chatMapId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'statistics.botChatMapDetailed'
+
+chat_bot_subscriber_list:
+  path: /chat-bot/{chatBotId}/subscriber
+  methods: [GET]
+  requirements:
+    chatBotId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'subscriber.getList'
+
+chat_bot_subscriber_get:
+  path: /chat-bot/{chatBotId}/subscriber/{contactId}
+  methods: [GET]
+  requirements:
+    chatBotId: \d+
+    contactId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'subscriber.getById'
+
+chat_bot_subscriber_import:
+  path: /chat-bot/{chatBotId}/subscriber
+  methods: [ POST ]
+  requirements:
+    chatBotId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'subscriber.import'
+
+chat_bot_subscriber_block:
+  path: /chat-bot/{chatBotId}/subscriber/{contactId}/block
+  methods: [POST]
+  requirements:
+    chatBotId: \d+
+    contactId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'subscriber.block'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_subscriber_unblock:
+  path: /chat-bot/{chatBotId}/subscriber/{contactId}/unblock
+  methods: [POST]
+  requirements:
+    chatBotId: \d+
+    contactId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'subscriber.unblock'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_subscriber_add_comment:
+  path: /chat-bot/{chatBotId}/subscriber/{contactId}/add-comment
+  methods: [POST]
+  requirements:
+    chatBotId: \d+
+    contactId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'subscriber.addComment'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_subscriber_add_tag:
+  path: /chat-bot/{chatBotId}/subscriber/{contactId}/add-tag
+  methods: [POST]
+  requirements:
+    chatBotId: \d+
+    contactId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'subscriber.addTag'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_subscriber_remove_tag:
+  path: /chat-bot/{chatBotId}/subscriber/{contactId}/remove-tag
+  methods: [POST]
+  requirements:
+    chatBotId: \d+
+    contactId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'subscriber.removeTag'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_campaign_list:
+  path: /chat-bot/campaign
+  methods: [GET]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'campaign.getList'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_campaign_create:
+  path: /chat-bot/campaign
+  methods: [POST]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'campaign.create'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_campaign_get:
+  path: /chat-bot/campaign/{id}
+  methods: [GET]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'campaign.getById'
+
+chat_bot_campaign_update:
+  path: /chat-bot/campaign/{id}
+  methods: [PUT]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'campaign.update'
+
+chat_bot_campaign_delete:
+  path: /chat-bot/campaign/{id}
+  methods: [DELETE]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'campaign.delete'
+
+chat_bot_campaign_messages_list:
+  path: /chat-bot/campaign/{id}/message
+  methods: [GET]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'campaign.getMessageList'
+
+chat_bot_campaign_activate:
+  path: /chat-bot/campaign/activate
+  methods: [POST]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'campaign.activate'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_campaign_stop:
+  path: /chat-bot/campaign/stop
+  methods: [POST]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'campaign.stop'
+
+chat_bot_conversation_list:
+  path: /chat-bot/conversation
+  methods: [GET]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'conversation.getList'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_conversation_update:
+  path: /chat-bot/conversation/{conversationId}
+  methods: [POST]
+  requirements:
+    conversationId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'conversation.update'
+
+chat_bot_conversation_message_list:
+  path: /chat-bot/conversation/{conversationId}/message
+  methods: [GET]
+  requirements:
+    conversationId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'conversationMessage.getList'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_conversation_send_message:
+  path: /chat-bot/conversation/{conversationId}/message
+  methods: [POST]
+  requirements:
+    conversationId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'conversation.sendMessage'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_conversation_resend_message:
+  path: /chat-bot/conversation/message/{messageId}/resend
+  methods: [POST]
+  requirements:
+    messageId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'conversation.resendMessage'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_conversation_message_delete:
+  path: /chat-bot/conversation/message/{messageId}
+  methods: [DELETE]
+  requirements:
+    messageId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'conversationMessage.delete'
+
+chat_bot_telegram_list:
+  path: /chat-bot/{chatBotId}/telegram-chat
+  methods: [GET]
+  requirements:
+    chatBotId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'subscriberTelegramChat.getListWithStatusMember'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_telegram_get_by_tc:
+  path: /chat-bot/{chatBotId}/telegram-chat/{chatId}
+  methods: [GET]
+  requirements:
+    chatBotId: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'subscriberTelegramChat.getByChatIdWithStatusMember'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_telegram_get:
+  path: /chat-bot/telegram-chat/{id}
+  methods: [GET]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'subscriberTelegramChat.getById'
+
+chat_bot_user_billing_state:
+  path: /chat-bot/user-billing-state
+  methods: [GET]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'userBillingState.getInfo'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+chat_bot_start_trial_period:
+  path: /chat-bot/start-trial-period
+  methods: [POST]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'userBillingState.startTrialPeriod'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+attachment_add:
+  path: /chat-bot/attachment
+  methods: [POST]
+  controller: ChatbotBundle\Controller\ChatBotAttachmentController::add
+
+attachment_delete:
+  path: /chat-bot/attachment/{url}
+  methods: [DELETE]
+  requirements:
+    url: .*
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'attachment.delete'
+      additional:
+        userId: '{{jwt.masterUserId}}'
+
+update_chatmap_to_chatbot_connection:
+  path: /chat-map/{id}/bot
+  methods: [ POST ]
+  requirements:
+    id: \d+
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'chatMap.updateChatMapToChatBotConnection'
+
+chat_map_draft_apply:
+  path: /chat-map/{id}/draft/apply
+  methods: [POST]
+  defaults:
+    _format: json
+    ms_proxy:
+      microservice_client: 'chatbot_client'
+      method: 'draft.apply'

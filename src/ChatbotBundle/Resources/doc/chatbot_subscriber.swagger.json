@@ -1,0 +1,715 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "UniSender public API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "chatbot.subscriber",
+      "description": "Methods for manage ChatBot's subscribers"
+    }
+  ],
+  "paths": {
+    "/chat-bot/{chatBotId}/subscriber": {
+      "get": {
+        "tags": [
+          "chatbot.subscriber"
+        ],
+
+        "summary": "Return ChatBot's subscribers list",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "searchValue",
+            "required": false,
+            "description": "Field for search (firstName or lastName or firstName + lastName or phone)"
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "limit",
+            "description": "Limit"
+          },
+          {
+            "type": "integer",
+            "in": "query",
+            "name": "offset",
+            "description": "Offset"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderBy",
+            "description": "Field for ordering"
+          },
+          {
+            "type": "string",
+            "in": "query",
+            "name": "orderType",
+            "description": "Ascending or descending order",
+            "enum": ["ASC", "DESC"]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer",
+                      "example": 100
+                    },
+                    "totalMonthly": {
+                      "type": "integer",
+                      "example": 70
+                    },
+                    "list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "firstName": {
+                            "type": "string",
+                            "example": "Петро"
+                          },
+                          "lastName": {
+                            "type": "string",
+                            "example": "Петренко"
+                          },
+                          "username": {
+                            "type": "string",
+                            "example": "petrenko"
+                          },
+                          "email": {
+                            "type": "string",
+                            "example": "petro@gmail.com"
+                          },
+                          "phone": {
+                            "type": "string",
+                            "example": "+380981122333"
+                          },
+                          "status": {
+                            "type": "string",
+                            "example": "active"
+                          },
+                          "lastSubscribedAt": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2021-02-01T14:01:53+00:00"
+                          },
+                          "lastActiveAt": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2021-02-01T14:01:53+00:00"
+                          },
+                          "customFields": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "example": 1
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "example": "foo-bar"
+                                }
+                              }
+                            },
+                            "example": []
+                          },
+                          "tags": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "example": 1842
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "example": "Customer"
+                                }
+                              }
+                            },
+                            "example": []
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "chatbot.subscriber"
+        ],
+        "summary": "Import subscribers to chatbot",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "doReplaceExisting": {
+                  "description": "Replace data if id exists",
+                  "type": "boolean",
+                  "example": true
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "username": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "example": "ivan2077"
+                      },
+                      "firstName": {
+                        "type": "string",
+                        "example": "Ivan"
+                      },
+                      "lastName": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "example": "Ivanov"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/{chatBotId}/subscriber/{contactId}": {
+      "get": {
+        "tags": [
+          "chatbot.subscriber"
+        ],
+
+        "summary": "Return ChatBot's contact",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "contactId",
+            "required": true,
+            "description": "Subscriber identifier (telegram user_id)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "firstName": {
+                      "type": "string",
+                      "example": "Петро"
+                    },
+                    "lastName": {
+                      "type": "string",
+                      "example": "Петренко"
+                    },
+                    "username": {
+                      "type": "string",
+                      "example": "petrenko"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "petro@gmail.com"
+                    },
+                    "phone": {
+                      "type": "string",
+                      "example": "+380981122333"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "active"
+                    },
+                    "lastSubscribedAt": {
+                      "type": "string",
+                      "format": "date",
+                      "example": "2021-02-01T14:01:53+00:00"
+                    },
+                    "lastActiveAt": {
+                      "type": "string",
+                      "format": "date",
+                      "example": "2021-02-01T14:01:53+00:00"
+                    },
+                    "customFields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "value": {
+                            "type": "string",
+                            "example": "foo-bar"
+                          }
+                        }
+                      },
+                      "example": []
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 1842
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Customer"
+                          }
+                        }
+                      },
+                      "example": []
+                    },
+                    "comment": {
+                      "type": "string",
+                      "example": ""
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/{chatBotId}/subscriber/{contactId}/block": {
+      "post": {
+        "tags": [
+          "chatbot.subscriber"
+        ],
+        "summary": "Block contact",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "contactId",
+            "required": true,
+            "description": "Subscriber identifier (telegram user_id)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/{chatBotId}/subscriber/{contactId}/unblock": {
+      "post": {
+        "tags": [
+          "chatbot.subscriber"
+        ],
+        "summary": "Unblock contact",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "contactId",
+            "required": true,
+            "description": "Subscriber identifier (telegram user_id)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/{chatBotId}/subscriber/{contactId}/add-comment": {
+      "post": {
+        "tags": [
+          "chatbot.subscriber"
+        ],
+        "summary": "Add comment to subscriber",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "contactId",
+            "required": true,
+            "description": "Subscriber identifier (telegram user_id)"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "comment": {
+                  "type": "string",
+                  "maxLength": 255,
+                  "example": "example comment, maxLength: 255"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/{chatBotId}/subscriber/{contactId}/add-tag": {
+      "post": {
+        "tags": [
+          "chatbot.subscriber"
+        ],
+        "summary": "Add tag to subscriber",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "contactId",
+            "required": true,
+            "description": "Subscriber identifier (telegram user_id)"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "tagId": {
+                  "type": "integer",
+                  "example": 1
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    },
+    "/chat-bot/{chatBotId}/subscriber/{contactId}/remove-tag": {
+      "post": {
+        "tags": [
+          "chatbot.subscriber"
+        ],
+        "summary": "Remove tag to subscriber",
+        "parameters": [
+          {
+            "$ref": "#/definitions/AuthorizationHeader"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "chatBotId",
+            "required": true,
+            "description": "ChatBot identifier"
+          },
+          {
+            "type": "integer",
+            "in": "path",
+            "name": "contactId",
+            "required": true,
+            "description": "Subscriber identifier (telegram user_id)"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "tagId": {
+                  "type": "integer",
+                  "example": 1
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returned on success response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "example": true
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "When internal server error occurred",
+            "schema": {
+              "$ref": "#/definitions/Error500"
+            }
+          },
+          "401": {
+            "description": "When access token is not provided",
+            "schema": {
+              "$ref": "#/definitions/Error401"
+            }
+          }
+        }
+      }
+    }
+  }
+}
